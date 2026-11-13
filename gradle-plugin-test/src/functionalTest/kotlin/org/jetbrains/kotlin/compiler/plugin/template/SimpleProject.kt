@@ -4,7 +4,9 @@ import com.autonomousapps.kit.gradle.Plugin
 import com.autonomousapps.kit.gradle.Repositories
 import com.autonomousapps.kit.gradle.Repository
 import org.jetbrains.kotlin.compiler.plugin.devkit.test.AbstractDevKitGradleProject
+import org.jetbrains.kotlin.compiler.plugin.devkit.test.TEST_COMPILER_VERSION
 import org.jetbrains.kotlin.compiler.plugin.devkit.test.pluginUnderTestVersion
+import org.jetbrains.kotlin.tooling.core.toKotlinVersion
 
 open class SimpleProject(multiplatform: Boolean = false) :
     AbstractDevKitGradleProject(multiplatform = multiplatform) {
@@ -30,4 +32,13 @@ open class SimpleProject(multiplatform: Boolean = false) :
             "kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8 } }"
         )
     }
+
+    override val extraGradleProperties: List<String>
+        get() =
+            super.extraGradleProperties +
+                buildList {
+                    // Incremental compilation with top-level-generating plugins is broken until 2.3.20
+                    // See KT-82809
+                    if (TEST_COMPILER_VERSION.toKotlinVersion() < KotlinVersion(2, 3, 20)) add("kotlin.incremental=false")
+                }
 }
