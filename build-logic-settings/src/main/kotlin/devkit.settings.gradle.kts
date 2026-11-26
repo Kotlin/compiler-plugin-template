@@ -10,6 +10,5 @@ gradle.lifecycle.beforeProject {
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
-        maven("https://packages.jetbrains.team/maven/p/compiler-plugin-dev-kit/eap")
     }
 }
