@@ -1,7 +1,7 @@
 [versions]
 # https://github.com/JetBrains/kotlin
 kotlin = "2.4.20"
-kotlinMin = "2.2.20"
+kotlinMin = "2.2.0"
 publish = "0.37.0"
 devkit = "0.2.0"
 
