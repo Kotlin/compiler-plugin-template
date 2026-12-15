@@ -1,7 +1,6 @@
 package org.jetbrains.kotlin.compiler.plugin.template.fir
 
 import org.jetbrains.kotlin.GeneratedDeclarationKey
-import org.jetbrains.kotlin.compiler.plugin.template.generateBar
 import org.jetbrains.kotlin.compiler.plugin.template.isTopLevelGenerationSupportedInKlib
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.extensions.ExperimentalTopLevelDeclarationsGenerationApi
@@ -15,11 +14,7 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirClassLikeSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirConstructorSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirNamedFunctionSymbol
-import org.jetbrains.kotlin.name.CallableId
-import org.jetbrains.kotlin.name.ClassId
-import org.jetbrains.kotlin.name.FqName
-import org.jetbrains.kotlin.name.Name
-import org.jetbrains.kotlin.name.SpecialNames
+import org.jetbrains.kotlin.name.*
 import org.jetbrains.kotlin.platform.jvm.isJvm
 
 /*
@@ -31,11 +26,9 @@ import org.jetbrains.kotlin.platform.jvm.isJvm
  */
 class SimpleClassGenerator(session: FirSession) : FirDeclarationGenerationExtension(session) {
     companion object {
-        val MY_CLASS_ID =
-            ClassId(FqName.fromSegments(listOf("foo", "bar")), Name.identifier("MyClass"))
+        val MY_CLASS_ID = ClassId(FqName.fromSegments(listOf("foo", "bar")), Name.identifier("MyClass"))
 
         val FOO_ID = CallableId(MY_CLASS_ID, Name.identifier("foo"))
-        val BAR_ID = CallableId(MY_CLASS_ID, Name.identifier("bar"))
     }
 
     @ExperimentalTopLevelDeclarationsGenerationApi
@@ -45,57 +38,37 @@ class SimpleClassGenerator(session: FirSession) : FirDeclarationGenerationExtens
         return klass.symbol
     }
 
-    override fun generateConstructors(
-        context: MemberGenerationContext
-    ): List<FirConstructorSymbol> {
+    override fun generateConstructors(context: MemberGenerationContext): List<FirConstructorSymbol> {
         val classId = context.owner.classId
         require(classId == MY_CLASS_ID)
-        val constructor =
-            createConstructor(
-                context.owner,
-                Key, /*generateDelegatedNoArgConstructorCall = true*/
-            )
+        val constructor = createConstructor(context.owner, Key, /*generateDelegatedNoArgConstructorCall = true*/)
         return listOf(constructor.symbol)
     }
 
     override fun generateFunctions(
         callableId: CallableId,
-        context: MemberGenerationContext?,
+        context: MemberGenerationContext?
     ): List<FirNamedFunctionSymbol> {
         val owner = context?.owner ?: return emptyList()
-        val function =
-            createMemberFunction(
-                owner,
-                Key,
-                callableId.callableName,
-                returnType = session.builtinTypes.stringType.coneType,
-            )
+        val function = createMemberFunction(owner, Key, callableId.callableName, returnType = session.builtinTypes.stringType.coneType)
         return listOf(function.symbol)
     }
 
-    override fun getCallableNamesForClass(
-        classSymbol: FirClassSymbol<*>,
-        context: MemberGenerationContext,
-    ): Set<Name> {
-        return if (classSymbol.classId == MY_CLASS_ID)
-            buildSet {
-                add(FOO_ID.callableName)
-                if (generateBar) add(BAR_ID.callableName)
-                add(SpecialNames.INIT)
-            }
-        else {
+    override fun getCallableNamesForClass(classSymbol: FirClassSymbol<*>, context: MemberGenerationContext): Set<Name> {
+        return if (classSymbol.classId == MY_CLASS_ID) {
+            setOf(FOO_ID.callableName, SpecialNames.INIT)
+        } else {
             emptySet()
         }
     }
 
     @ExperimentalTopLevelDeclarationsGenerationApi
     override fun getTopLevelClassIds(): Set<ClassId> {
-        return if (
-            session.moduleData.isCommon ||
-                (!session.moduleData.platform.isJvm() && !isTopLevelGenerationSupportedInKlib)
-        )
-            setOf()
-        else setOf(MY_CLASS_ID)
+        return if (session.moduleData.isCommon || (!session.moduleData.platform.isJvm() && !isTopLevelGenerationSupportedInKlib)) {
+            emptySet()
+        } else {
+            setOf(MY_CLASS_ID)
+        }
     }
 
     override fun hasPackage(packageFqName: FqName): Boolean {

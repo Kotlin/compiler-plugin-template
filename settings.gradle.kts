@@ -1,6 +1,6 @@
 pluginManagement {
-    includeBuild("./build-logic-settings")
-    includeBuild("./build-logic")
+    includeBuild("build-logic-settings")
+    includeBuild("build-logic")
     repositories {
         gradlePluginPortal()
         mavenCentral()

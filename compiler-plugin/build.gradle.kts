@@ -5,7 +5,6 @@ plugins {
 
 pluginDevKit {
     versionHierarchy {
-        splitDev(2, 5)
         splitDev(2, 3, 20)
     }
     componentRegistrar =

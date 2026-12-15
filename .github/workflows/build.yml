@@ -1,10 +1,8 @@
 on:
-  pull_request: { }
+  pull_request: {}
   push:
     branches:
       - master
-      - devkit
-      - devkit-kmp
 
 env:
   GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false -Dkotlin.incremental=false"
@@ -18,7 +16,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
-          java-version: 25
+          java-version: 21
 
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew build --continue

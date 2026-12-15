@@ -8,9 +8,7 @@ import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrarAdapter
 
 class SimplePluginComponentRegistrar : DevKitComponentRegistrar {
-    override fun CompilerPluginRegistrar.ExtensionStorage.registerExtensions(
-        configuration: CompilerConfiguration
-    ) {
+    override fun CompilerPluginRegistrar.ExtensionStorage.registerExtensions(configuration: CompilerConfiguration) {
         FirExtensionRegistrarAdapter.registerExtension(SimplePluginRegistrar())
         IrGenerationExtension.registerExtension(SimpleIrGenerationExtension())
     }

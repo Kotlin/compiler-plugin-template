@@ -7,7 +7,7 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
 import org.jetbrains.kotlin.gradle.plugin.SubpluginOption
 
 @Suppress("unused") // Used via reflection.
-class SimpleSupportPlugin : DevKitSupportPlugin(PluginInfo.PLUGIN_INFO) {
+class SimpleGradlePlugin : DevKitSupportPlugin(PluginInfo.PLUGIN_INFO) {
     override fun apply(target: Project) {
         target.extensions.create("simplePlugin", SimpleGradleExtension::class.java)
     }
