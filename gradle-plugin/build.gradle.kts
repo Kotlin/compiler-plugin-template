@@ -2,6 +2,21 @@ plugins {
     id("devkit.gradle")
 }
 
+sourceSets {
+    main {
+        java.setSrcDirs(listOf("src"))
+        resources.setSrcDirs(listOf("resources"))
+    }
+    test {
+        java.setSrcDirs(listOf("test"))
+        resources.setSrcDirs(listOf("testResources"))
+    }
+    functionalTest {
+        java.setSrcDirs(listOf("functionalTest"))
+        resources.setSrcDirs(listOf("functionalTestResources"))
+    }
+}
+
 gradlePlugin {
     plugins {
         create("SimplePlugin") {
