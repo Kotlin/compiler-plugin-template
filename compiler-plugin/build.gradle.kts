@@ -1,6 +1,5 @@
 plugins {
     id("devkit.compiler")
-    alias(libs.plugins.gradle.maven.publish)
 }
 
 pluginDevKit {

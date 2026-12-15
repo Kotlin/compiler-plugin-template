@@ -4,7 +4,6 @@ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform.min)
-    alias(libs.plugins.gradle.maven.publish)
     id("org.jetbrains.kotlin.compiler.plugin.template")
 }
 

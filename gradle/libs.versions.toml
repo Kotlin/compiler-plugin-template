@@ -2,13 +2,11 @@
 # https://github.com/JetBrains/kotlin
 kotlin = "2.5.0"
 kotlinMin = "2.2.0"
-publish = "0.37.0"
 devkit = "0.2.1"
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-multiplatform-min = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlinMin" }
-gradle-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "publish" }
 
 [libraries]
 devkit-settings = { module = "org.jetbrains.kotlin.compiler.plugin.devkit:settings", version.ref = "devkit" }
