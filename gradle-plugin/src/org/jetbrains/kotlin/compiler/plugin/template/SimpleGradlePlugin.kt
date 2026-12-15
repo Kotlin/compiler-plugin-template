@@ -20,10 +20,8 @@ class SimpleGradlePlugin : DevKitSupportPlugin(PluginInfo.PLUGIN_INFO) {
     ): Provider<List<SubpluginOption>> {
         kotlinCompilation.compileTaskProvider.configure {
             // Run this compiler plugin before Compose plugin.
-            it.compilerOptions.freeCompilerArgs.add(
-                "-Xcompiler-plugin-order=${PluginInfo.PLUGIN_ID}>androidx.compose.compiler.plugins.kotlin"
-            )
+            it.compilerOptions.freeCompilerArgs.add("-Xcompiler-plugin-order=${PluginInfo.PLUGIN_ID}>androidx.compose.compiler.plugins.kotlin")
         }
-        return providers.provider { emptyList() }
+        return provider { emptyList() }
     }
 }

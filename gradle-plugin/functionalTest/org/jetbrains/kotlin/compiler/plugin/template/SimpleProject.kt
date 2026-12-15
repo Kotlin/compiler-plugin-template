@@ -10,7 +10,6 @@ import org.jetbrains.kotlin.tooling.core.toKotlinVersion
 
 open class SimpleProject(multiplatform: Boolean = false) :
     AbstractDevKitGradleProject(multiplatform = multiplatform) {
-    // TODO provide star import in build config
     override val defaultImports: List<String>
         get() =
             listOf(
@@ -18,7 +17,6 @@ open class SimpleProject(multiplatform: Boolean = false) :
                 "foo.bar.MyClass",
             )
 
-    // TODO provide in build config
     override val pluginUnderTest: Plugin
         get() = Plugin("org.jetbrains.kotlin.compiler.plugin.template", pluginUnderTestVersion)
 
