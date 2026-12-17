@@ -3,6 +3,8 @@ plugins {
 }
 
 pluginDevKit {
+    useSimplifiedSourceSetLayout()
+
     versionHierarchy {
         splitDev(2, 3, 20)
     }
