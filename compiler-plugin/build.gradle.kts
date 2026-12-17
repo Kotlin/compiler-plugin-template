@@ -6,7 +6,7 @@ pluginDevKit {
     useSimplifiedSourceSetLayout()
 
     versionHierarchy {
-        splitDev(2, 3, 20)
+        splitDev(2, 3, 20, "TopLevelGenerartionSupportedInKlib")
     }
     componentRegistrar =
         "org.jetbrains.kotlin.compiler.plugin.template.SimplePluginComponentRegistrar"
