@@ -10,7 +10,7 @@
       </option>
       <option name="taskNames">
         <list>
-          <option value="check" />
+          <option value=":compiler-plugin:allTests" />
         </list>
       </option>
       <option name="vmOptions" />
