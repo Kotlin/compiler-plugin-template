@@ -64,10 +64,13 @@ class SimpleClassGenerator(session: FirSession) : FirDeclarationGenerationExtens
 
     @ExperimentalTopLevelDeclarationsGenerationApi
     override fun getTopLevelClassIds(): Set<ClassId> {
-        return if (session.moduleData.isCommon || (!session.moduleData.platform.isJvm() && !isTopLevelGenerationSupportedInKlib)) {
-            emptySet()
-        } else {
+        val isCommonMainLike = session.moduleData.dependsOnDependencies.isEmpty()
+        val isTopLevelGenerationSupported =
+            session.moduleData.platform.isJvm() || isTopLevelGenerationSupportedInKlib
+        return if (isCommonMainLike && isTopLevelGenerationSupported) {
             setOf(MY_CLASS_ID)
+        } else {
+            emptySet()
         }
     }
 
