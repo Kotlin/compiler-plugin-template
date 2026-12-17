@@ -2,7 +2,7 @@
 # https://github.com/JetBrains/kotlin
 kotlin = "2.5.0"
 kotlinMin = "2.2.0"
-devkit = "0.2.2"
+devkit = "0.2.3"
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
